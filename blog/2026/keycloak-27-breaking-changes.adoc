@@ -72,6 +72,14 @@ Stop using deprecated fields in Keycloak 26.8 to prepare for the upgrade. Review
 
 For the complete list of removed representations and fields, see the link:https://github.com/keycloak/keycloak/issues/51613[Remove deprecated representations and representation fields issue] on GitHub.
 
+=== Server distribution
+
+The `--optimized` flag of the `start` command will be removed. This is part of a broader effort to streamline the concepts around building and optimizing the server, which have been a frequent source of confusion.
+
+Support for `persistence.xml` files will also be removed. This affects custom extensions that use `persistence.xml` to define their own persistence units, for example to connect to an additional datasource. Such persistence units will need to be defined through configuration properties instead.
+
+More details with migration steps will be provided ahead of the release.
+
 === Supported OpenJDK versions
 
 Keycloak server will drop support for OpenJDK 17 and require at least OpenJDK 21. Keycloak client libraries will drop support for OpenJDK 8 and require at least OpenJDK 11.
