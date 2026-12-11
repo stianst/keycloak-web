@@ -72,6 +72,14 @@ Stop using deprecated fields in Keycloak 26.8 to prepare for the upgrade. Review
 
 For the complete list of removed representations and fields, see the link:https://github.com/keycloak/keycloak/issues/51613[Remove deprecated representations and representation fields issue] on GitHub.
 
+=== Session provider SPI cleanup
+
+Several deprecated methods of the `UserSessionProvider` and `AuthenticationSessionProvider` SPIs will be removed.
+This includes the methods to look up sessions by client, to create and import user sessions, and to remove expired sessions, as providers purge expired sessions on their own.
+
+Custom implementations of these SPIs need to remove the overrides of the removed methods, and extensions calling them need to switch to their replacements.
+The upgrading guide lists the removed methods and their replacements.
+
 === Supported OpenJDK versions
 
 Keycloak server will drop support for OpenJDK 17 and require at least OpenJDK 21. Keycloak client libraries will drop support for OpenJDK 8 and require at least OpenJDK 11.
