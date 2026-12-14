@@ -80,6 +80,22 @@ Support for `persistence.xml` files will also be removed. This affects custom ex
 
 More details with migration steps will be provided ahead of the release.
 
+=== High availability and storing information about failed logins
+
+Since 26.8, Multi-Cluster v2 (`stateless` feature) is the supported setup for running Keycloak across datacenters, and a migration guide from v1 to v2 is available.
+The `stateless` feature is also the supported way to run Keycloak with fewer embedded Infinispan instances. It removes cross-node calls during logins, which improves performance and reduces complexity.
+Login failures are stored in the database by default.
+
+The following will be removed in Keycloak 27:
+
+* Multi-Cluster v1 (`multi-site` feature), the predecessor of Multi-Cluster v2.
+* The experimental `clusterless` feature, replaced by `stateless`.
+* Keeping login failures in-memory (`login-failures:v1` feature).
+
+Remove the features listed above from the configuration, either ahead of time while still running Keycloak 26.8 or as part of the upgrade to Keycloak 27.
+
+For more details, see the link:https://github.com/keycloak/keycloak/issues/55983[Remove Multi-Cluster v1 (multi-site) feature], link:https://github.com/keycloak/keycloak/issues/52131[Remove clusterless feature] and link:https://github.com/keycloak/keycloak/issues/52129[Remove in-memory login failures] issues on GitHub.
+
 === Supported OpenJDK versions
 
 Keycloak server will drop support for OpenJDK 17 and require at least OpenJDK 21. Keycloak client libraries will drop support for OpenJDK 8 and require at least OpenJDK 11.
