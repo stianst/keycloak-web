@@ -78,6 +78,8 @@ The `--optimized` flag of the `start` command will be removed. This is part of a
 
 Support for `persistence.xml` files will also be removed. This affects custom extensions that use `persistence.xml` to define their own persistence units, for example to connect to an additional datasource. Such persistence units will need to be defined through configuration properties instead.
 
+Keycloak 27 will be based on Quarkus 4, which brings major upgrades of the underlying libraries, including Jackson 3, Hibernate ORM 8, and Vert.x 5. Custom extensions that use these libraries directly may need to be adapted.
+
 More details with migration steps will be provided ahead of the release.
 
 === High availability and storing information about failed logins
